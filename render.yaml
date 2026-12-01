@@ -1,0 +1,15 @@
+# Render.com — Blueprint do servidor multiplayer. Defina os valores marcados (sync: false) no painel; nunca no repositório.
+services:
+  - type: web
+    name: maximus-offroad-multiplayer
+    runtime: docker
+    plan: starter            # plano sempre ligado (o gratuito "dorme" e derruba as salas)
+    healthCheckPath: /health
+    autoDeploy: false
+    envVars:
+      - key: MP_SHARED_SECRET
+        sync: false          # o MESMO valor configurado no portal
+      - key: PORTAL_MATCH_URL
+        sync: false          # https://SEU-PORTAL/api/matches/ingest
+      - key: ALLOWED_ORIGINS
+        sync: false          # https://SEU-PORTAL (separe vários por vírgula)
